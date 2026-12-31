@@ -1,0 +1,397 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-editorial: "Cormorant Garamond", "Prompt", Georgia, serif;
+  --font-sans-editorial: "Prompt", system-ui, -apple-system, sans-serif;
+  --font-hand: "Mali", "Prompt", cursive;
+
+  --color-paper: #fffdfd;
+  --color-paper-blush: #fff5f7;
+  --color-paper-cream: #fdf8f5;
+  --color-blush-soft: #f2c6d2;
+  --color-blush-rose: #e8b4c2;
+  --color-rosewood: #b86b7f;
+  --color-rosewood-deep: #964e62;
+  --color-ink: #3f3538;
+  --color-ink-muted: #766268;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fffdfd;
+    color: #3f3538;
+    font-family: var(--font-sans-editorial);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background:
+      radial-gradient(ellipse 90% 55% at 50% 0%, #fff4f7 0%, rgba(255, 253, 253, 0) 68%),
+      radial-gradient(ellipse 70% 45% at 88% 65%, rgba(242, 198, 210, 0.22) 0%, rgba(255, 245, 247, 0) 70%),
+      radial-gradient(ellipse 65% 45% at 12% 85%, rgba(232, 180, 194, 0.16) 0%, rgba(255, 253, 253, 0) 70%),
+      linear-gradient(180deg, #fffdfd 0%, #fff9fa 48%, #fff5f7 100%);
+    color: #3f3538;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(242, 198, 210, 0.55);
+    color: #3f3538;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ลายกระดาษอาร์ตเนื้อละเอียดบางเบา */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(184, 107, 127, 0.055) 0.55px, transparent 0.55px),
+    radial-gradient(rgba(63, 53, 56, 0.03) 0.5px, transparent 0.5px);
+  background-size: 22px 22px, 34px 34px;
+  background-position: 0 0, 11px 17px;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif-editorial);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.editorial-shadow {
+  box-shadow: 0 14px 40px -20px rgba(150, 78, 98, 0.22), 0 2px 10px -4px rgba(63, 53, 56, 0.06);
+}
+
+.polaroid-shadow {
+  box-shadow: 0 14px 32px -18px rgba(120, 62, 78, 0.24), 0 2px 8px -2px rgba(63, 53, 56, 0.07);
+}
+
+/* ----------------------------------------------------------------
+   แอนิเมชันธรรมชาติ 2D (Compositor-only: transform & opacity)
+---------------------------------------------------------------- */
+
+@keyframes petal-drift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.65);
+  }
+  50% {
+    transform: translate3d(var(--petal-sway, 34px), 48vh, 0) rotate(calc(var(--petal-rot, 140deg) * 0.5));
+  }
+  88% {
+    opacity: var(--petal-opacity, 0.65);
+  }
+  100% {
+    transform: translate3d(calc(var(--petal-sway, 34px) * -0.4), 108vh, 0) rotate(var(--petal-rot, 140deg));
+    opacity: 0;
+  }
+}
+
+@keyframes mote-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.12);
+    opacity: 0.72;
+  }
+}
+
+@keyframes bouquet-bloom {
+  0% {
+    transform: translate3d(0, 18px, 0) scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bouquet-sway {
+  0%,
+  100% {
+    transform: rotate(-0.85deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(0.95deg) translate3d(2px, -3px, 0);
+  }
+}
+
+@keyframes flower-breathe-a {
+  0%,
+  100% {
+    transform: rotate(-1.4deg) scale(1);
+  }
+  50% {
+    transform: rotate(1.6deg) scale(1.018);
+  }
+}
+
+@keyframes flower-breathe-b {
+  0%,
+  100% {
+    transform: rotate(1.2deg) scale(1);
+  }
+  50% {
+    transform: rotate(-1.5deg) scale(1.022);
+  }
+}
+
+@keyframes sprig-sway {
+  0%,
+  100% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+@keyframes ribbon-flutter-left {
+  0%,
+  100% {
+    transform: rotate(-1.2deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(2.4deg) translate3d(-1px, 2px, 0);
+  }
+}
+
+@keyframes ribbon-flutter-right {
+  0%,
+  100% {
+    transform: rotate(1.2deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(-2.2deg) translate3d(1px, 2px, 0);
+  }
+}
+
+@keyframes cat-blink {
+  0%,
+  44%,
+  48%,
+  92%,
+  96%,
+  100% {
+    transform: scaleY(1);
+  }
+  46%,
+  94% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes cat-tail-wag {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes cat-ear-twitch {
+  0%,
+  78%,
+  84%,
+  100% {
+    transform: rotate(0deg);
+  }
+  81% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes cat-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -2.5px, 0);
+  }
+}
+
+@keyframes seal-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes card-rise {
+  0% {
+    transform: translate3d(0, 20px, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-petal-drift {
+  animation: petal-drift var(--petal-duration, 16s) linear var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-mote-float {
+  animation: mote-float var(--mote-duration, 6s) ease-in-out var(--mote-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-bouquet-bloom {
+  animation: bouquet-bloom 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bouquet-sway {
+  transform-origin: 50% 92%;
+  animation: bouquet-sway 7.5s ease-in-out infinite;
+}
+
+.animate-flower-a {
+  transform-box: fill-box;
+  transform-origin: 50% 70%;
+  animation: flower-breathe-a 6.2s ease-in-out infinite;
+}
+
+.animate-flower-b {
+  transform-box: fill-box;
+  transform-origin: 50% 70%;
+  animation: flower-breathe-b 7.1s ease-in-out -1.8s infinite;
+}
+
+.animate-sprig {
+  transform-box: fill-box;
+  transform-origin: 50% 96%;
+  animation: sprig-sway 5.8s ease-in-out infinite;
+}
+
+.animate-sprig-delayed {
+  transform-box: fill-box;
+  transform-origin: 50% 96%;
+  animation: sprig-sway 6.6s ease-in-out -2.4s infinite;
+}
+
+.animate-ribbon-left {
+  transform-box: fill-box;
+  transform-origin: 85% 8%;
+  animation: ribbon-flutter-left 5.2s ease-in-out infinite;
+}
+
+.animate-ribbon-right {
+  transform-box: fill-box;
+  transform-origin: 15% 8%;
+  animation: ribbon-flutter-right 5.6s ease-in-out -1.2s infinite;
+}
+
+.animate-cat-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cat-blink 5.2s ease-in-out infinite;
+}
+
+.animate-cat-tail {
+  transform-box: fill-box;
+  transform-origin: 14% 88%;
+  animation: cat-tail-wag 3.2s ease-in-out infinite;
+}
+
+.animate-cat-ear {
+  transform-box: fill-box;
+  transform-origin: 65% 85%;
+  animation: cat-ear-twitch 6.4s ease-in-out infinite;
+}
+
+.animate-cat-bob {
+  animation: cat-bob 3.8s ease-in-out infinite;
+}
+
+.animate-seal-pulse {
+  transform-origin: center;
+  animation: seal-pulse 2.8s ease-in-out infinite;
+}
+
+.animate-card-rise {
+  animation: card-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-eq-bar {
+  transform-origin: bottom;
+  animation: eq-bar 0.9s ease-in-out infinite;
+}
+
+/* ซ่อนแถบเลื่อนแนวนอนบนแกลเลอรีโพลารอยด์มือถือ */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* เอฟเฟกต์เปิดฝาซองจดหมาย 2D */
+.envelope-flap {
+  transform-origin: top center;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  backface-visibility: hidden;
+}
+
+.envelope-flap-open {
+  transform: perspective(700px) rotateX(172deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-petal-drift,
+  .animate-mote-float,
+  .animate-bouquet-bloom,
+  .animate-bouquet-sway,
+  .animate-flower-a,
+  .animate-flower-b,
+  .animate-sprig,
+  .animate-sprig-delayed,
+  .animate-ribbon-left,
+  .animate-ribbon-right,
+  .animate-cat-eye,
+  .animate-cat-tail,
+  .animate-cat-ear,
+  .animate-cat-bob,
+  .animate-seal-pulse,
+  .animate-card-rise,
+  .animate-eq-bar {
+    animation: none !important;
+  }
+}

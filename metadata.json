@@ -1,0 +1,6 @@
+{
+  "name": "ถึงน้องภัทร — Happy New Year 2027",
+  "description": "การ์ดอวยพรปีใหม่ 2027 จากเบ้บถึงน้องภัทร พร้อมช่อดอกไม้ 2D โพลารอยด์ความทรงจำ และเพลงโปรด",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
